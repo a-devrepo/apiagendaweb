@@ -62,6 +62,14 @@ public class CategoriaService {
                 .toList();
     }
 
+    public CategoriaResponse consultarPorID(UUID id) {
+
+        var cateogria = categoriaRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Categoria não encontrada para edição."));
+
+        return toCategoriaResponse(cateogria);
+    }
+
     private CategoriaResponse toCategoriaResponse(Categoria categoria) {
         var response = new CategoriaResponse();
         response.setId(categoria.getId());
